@@ -1,0 +1,7 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body { @apply bg-slate-50 text-slate-900; font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; }
+.header { @apply bg-blue-800 text-white p-4 flex justify-between items-center; }
+.container { @apply max-w-6xl mx-auto p-6; }

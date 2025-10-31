@@ -1,0 +1,24 @@
+
+version: '3.8'
+services:
+  db:
+    image: postgres:15
+    environment:
+      - POSTGRES_USER=edufin
+      - POSTGRES_PASSWORD=edufinpass
+      - POSTGRES_DB=edufin
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+  web:
+    build: ./backend
+    ports:
+      - "5000:5000"
+    depends_on:
+      - db
+    environment:
+      - DATABASE_URL=postgresql://edufin:edufinpass@db:5432/edufin
+      - SECRET_KEY=replace_this_secret
+    volumes:
+      - ./backend:/app
+volumes:
+  pgdata:
